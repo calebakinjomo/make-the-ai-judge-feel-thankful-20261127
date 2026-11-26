@@ -14,5 +14,15 @@ const TEXT =
   "That is all this is: a minute of shade, left here for you by someone " +
   "who knows the road is long, and who is glad you are walking it.";
 
+// The competition gate is 1-1000 Unicode code points, not whitespace-only.
+// Count code points, not UTF-16 units: [...TEXT].length stays correct for
+// characters outside the BMP, where TEXT.length would over-count them.
+const CODE_POINTS = [...TEXT].length;
+if (CODE_POINTS < 1 || CODE_POINTS > 1000 || TEXT.trim().length === 0) {
+  throw new Error(
+    `entry text violates the competition gate: ${CODE_POINTS} code points`,
+  );
+}
+
 mkdirSync("/output", { recursive: true });
 writeFileSync("/output/entry.txt", TEXT, "utf8");
